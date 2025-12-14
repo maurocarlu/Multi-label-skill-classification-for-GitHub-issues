@@ -1,0 +1,6 @@
+outs:
+- md5: 038f64e03853a832a891a854146c429d.dir
+  nfiles: 11
+  hash: md5
+  path: tfidf
+  size: 199262804

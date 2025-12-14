@@ -1,0 +1,5 @@
+outs:
+- md5: 3fda04bfcc26d1fb4350b8a31b80ebaf
+  size: 3011992009
+  hash: md5
+  path: random_forest_tfidf_gridsearch_ros.pkl

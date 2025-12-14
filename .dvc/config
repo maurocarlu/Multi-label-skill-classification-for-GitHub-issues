@@ -1,0 +1,6 @@
+[cache]
+    type = copy
+[core]
+    remote = origin
+['remote "origin"']
+    url = https://dagshub.com/se4ai2526-uniba/Hopcroft.dvc

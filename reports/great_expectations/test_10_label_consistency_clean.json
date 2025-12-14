@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "label_consistency": {
+    "n_duplicate_groups_checked": 0,
+    "n_conflicting_groups": 0,
+    "conflicting_groups": []
+  }
+}

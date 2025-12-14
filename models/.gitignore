@@ -1,0 +1,11 @@
+/random_forest_tfidf_gridsearch.pkl
+/random_forest_tfidf_gridsearch_adasyn_pca.pkl
+/random_forest_tfidf_gridsearch_ros.pkl
+/random_forest_tfidf_gridsearch_smote.pkl
+/lightgbm_tfidf_gridsearch.pkl
+/lightgbm_tfidf_gridsearch_smote.pkl
+/pca_tfidf_adasyn.pkl
+/label_names.pkl
+/tfidf_vectorizer.pkl
+/random_forest_embedding_gridsearch.pkl
+/random_forest_embedding_gridsearch_smote.pkl

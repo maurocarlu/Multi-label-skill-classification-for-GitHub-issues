@@ -1,0 +1,5 @@
+outs:
+- md5: 5e0024de62e0c693cb41677084bb0fd5
+  size: 382639449
+  hash: md5
+  path: random_forest_tfidf_gridsearch_adasyn_pca.pkl
