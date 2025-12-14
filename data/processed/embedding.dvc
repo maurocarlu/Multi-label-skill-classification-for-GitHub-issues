@@ -1,0 +1,6 @@
+outs:
+- md5: d388f4e3ebe391bf4393cd327a16a1bb.dir
+  size: 64320416
+  nfiles: 12
+  hash: md5
+  path: embedding

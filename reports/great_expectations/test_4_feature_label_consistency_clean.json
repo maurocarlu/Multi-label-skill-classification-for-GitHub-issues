@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "alignment_check": {
+    "success": true,
+    "n_samples_features": 2332,
+    "n_samples_labels": 2332
+  },
+  "empty_vectors_check": {
+    "success": true,
+    "n_empty_samples": 0,
+    "empty_sample_indices": []
+  }
+}

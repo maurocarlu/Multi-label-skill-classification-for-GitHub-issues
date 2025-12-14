@@ -1,0 +1,567 @@
+{
+  "success": true,
+  "statistics": {
+    "evaluated_validations": 1,
+    "success_percent": 100.0,
+    "successful_validations": 1,
+    "unsuccessful_validations": 0
+  },
+  "validation_results": [
+    {
+      "success": true,
+      "statistics": {
+        "evaluated_expectations": 22,
+        "successful_expectations": 22,
+        "unsuccessful_expectations": 0,
+        "success_percent": 100.0
+      },
+      "expectations": [
+        {
+          "expectation_type": "expect_table_row_count_to_be_between",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "min_value": 7000,
+            "max_value": 10000
+          },
+          "result": {
+            "observed_value": 7154
+          }
+        },
+        {
+          "expectation_type": "expect_table_column_count_to_be_between",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "min_value": 140.0,
+            "max_value": 220.0
+          },
+          "result": {
+            "observed_value": 217
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_102",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_193",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_1",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_178",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_105",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_79",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_142",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_96",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_42",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_93",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_10",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_51",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_196",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_216",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_76",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_139",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_124",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_214",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_6",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_in_set",
+          "success": true,
+          "kwargs": {
+            "batch_id": "labels_source-labels_asset",
+            "column": "label_148",
+            "value_set": [
+              0,
+              1,
+              0.0,
+              1.0
+            ]
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        }
+      ],
+      "result_url": null
+    }
+  ]
+}

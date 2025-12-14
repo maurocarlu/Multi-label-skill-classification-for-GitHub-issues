@@ -1,0 +1,160 @@
+{
+  "success": false,
+  "statistics": {
+    "evaluated_validations": 1,
+    "success_percent": 0.0,
+    "successful_validations": 0,
+    "unsuccessful_validations": 1
+  },
+  "validation_results": [
+    {
+      "success": false,
+      "statistics": {
+        "evaluated_expectations": 2,
+        "successful_expectations": 0,
+        "unsuccessful_expectations": 2,
+        "success_percent": 0.0
+      },
+      "expectations": [
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": false,
+          "kwargs": {
+            "batch_id": "label_stats_source-label_stats_asset",
+            "column": "count",
+            "mostly": 0.95,
+            "min_value": 5.0
+          },
+          "result": {
+            "element_count": 217,
+            "unexpected_count": 75,
+            "unexpected_percent": 34.56221198156682,
+            "partial_unexpected_list": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 34.56221198156682,
+            "unexpected_percent_nonmissing": 34.56221198156682,
+            "partial_unexpected_counts": [
+              {
+                "value": 0,
+                "count": 20
+              }
+            ],
+            "partial_unexpected_index_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12,
+              17,
+              19,
+              20,
+              23,
+              24,
+              25,
+              51,
+              61
+            ]
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": false,
+          "kwargs": {
+            "batch_id": "label_stats_source-label_stats_asset",
+            "column": "count",
+            "min_value": 1.0
+          },
+          "result": {
+            "element_count": 217,
+            "unexpected_count": 75,
+            "unexpected_percent": 34.56221198156682,
+            "partial_unexpected_list": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 34.56221198156682,
+            "unexpected_percent_nonmissing": 34.56221198156682,
+            "partial_unexpected_counts": [
+              {
+                "value": 0,
+                "count": 20
+              }
+            ],
+            "partial_unexpected_index_list": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12,
+              17,
+              19,
+              20,
+              23,
+              24,
+              25,
+              51,
+              61
+            ]
+          }
+        }
+      ],
+      "result_url": null
+    }
+  ]
+}

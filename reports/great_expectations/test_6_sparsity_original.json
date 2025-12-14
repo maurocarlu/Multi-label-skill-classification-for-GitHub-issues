@@ -1,0 +1,197 @@
+{
+  "success": false,
+  "statistics": {
+    "evaluated_validations": 1,
+    "success_percent": 0.0,
+    "successful_validations": 0,
+    "unsuccessful_validations": 1
+  },
+  "validation_results": [
+    {
+      "success": false,
+      "statistics": {
+        "evaluated_expectations": 2,
+        "successful_expectations": 0,
+        "unsuccessful_expectations": 2,
+        "success_percent": 0.0
+      },
+      "expectations": [
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": false,
+          "kwargs": {
+            "batch_id": "sparsity_source-sparsity_asset",
+            "column": "nnz_count",
+            "mostly": 0.95,
+            "min_value": 10.0
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 3716,
+            "unexpected_percent": 51.94296896840929,
+            "partial_unexpected_list": [
+              6,
+              4,
+              4,
+              1,
+              8,
+              5,
+              6,
+              4,
+              9,
+              8,
+              9,
+              4,
+              7,
+              7,
+              5,
+              9,
+              6,
+              3,
+              2,
+              7
+            ],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 51.94296896840929,
+            "unexpected_percent_nonmissing": 51.94296896840929,
+            "partial_unexpected_counts": [
+              {
+                "value": 4,
+                "count": 4
+              },
+              {
+                "value": 6,
+                "count": 3
+              },
+              {
+                "value": 7,
+                "count": 3
+              },
+              {
+                "value": 9,
+                "count": 3
+              },
+              {
+                "value": 5,
+                "count": 2
+              },
+              {
+                "value": 8,
+                "count": 2
+              },
+              {
+                "value": 1,
+                "count": 1
+              },
+              {
+                "value": 2,
+                "count": 1
+              },
+              {
+                "value": 3,
+                "count": 1
+              }
+            ],
+            "partial_unexpected_index_list": [
+              2,
+              3,
+              4,
+              5,
+              8,
+              19,
+              24,
+              30,
+              37,
+              38,
+              40,
+              42,
+              43,
+              50,
+              51,
+              52,
+              57,
+              59,
+              66,
+              67
+            ]
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": false,
+          "kwargs": {
+            "batch_id": "sparsity_source-sparsity_asset",
+            "column": "sparsity",
+            "min_value": 0.5,
+            "max_value": 0.999
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 199,
+            "unexpected_percent": 2.781660609449259,
+            "partial_unexpected_list": [
+              0.9995,
+              0.9995,
+              0.9995,
+              0.9995,
+              1.0,
+              0.9995,
+              0.9995,
+              1.0,
+              0.9995,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9995,
+              0.9995,
+              0.9995,
+              0.9995,
+              0.9995,
+              0.9995
+            ],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 2.781660609449259,
+            "unexpected_percent_nonmissing": 2.781660609449259,
+            "partial_unexpected_counts": [
+              {
+                "value": 0.9995,
+                "count": 13
+              },
+              {
+                "value": 1.0,
+                "count": 7
+              }
+            ],
+            "partial_unexpected_index_list": [
+              5,
+              106,
+              172,
+              215,
+              225,
+              251,
+              280,
+              286,
+              287,
+              288,
+              292,
+              293,
+              294,
+              295,
+              333,
+              334,
+              336,
+              381,
+              385,
+              395
+            ]
+          }
+        }
+      ],
+      "result_url": null
+    }
+  ]
+}

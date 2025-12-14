@@ -1,0 +1,5 @@
+outs:
+- md5: 7e39607fd740c69373376133b8c4f87b
+  size: 371297857
+  hash: md5
+  path: random_forest_tfidf_gridsearch_smote.pkl

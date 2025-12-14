@@ -1,0 +1,168 @@
+{
+  "success": false,
+  "statistics": {
+    "evaluated_validations": 1,
+    "success_percent": 0.0,
+    "successful_validations": 0,
+    "unsuccessful_validations": 1
+  },
+  "validation_results": [
+    {
+      "success": false,
+      "statistics": {
+        "evaluated_expectations": 5,
+        "successful_expectations": 4,
+        "unsuccessful_expectations": 1,
+        "success_percent": 80.0
+      },
+      "expectations": [
+        {
+          "expectation_type": "expect_table_row_count_to_be_between",
+          "success": true,
+          "kwargs": {
+            "batch_id": "features_stats_source-features_stats",
+            "min_value": 7000,
+            "max_value": 10000
+          },
+          "result": {
+            "observed_value": 7154
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": false,
+          "kwargs": {
+            "batch_id": "features_stats_source-features_stats",
+            "column": "row_nnz",
+            "min_value": 1.0
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 39,
+            "unexpected_percent": 0.5451495666759855,
+            "partial_unexpected_list": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.5451495666759855,
+            "unexpected_percent_nonmissing": 0.5451495666759855,
+            "partial_unexpected_counts": [
+              {
+                "value": 0,
+                "count": 20
+              }
+            ],
+            "partial_unexpected_index_list": [
+              225,
+              286,
+              288,
+              292,
+              293,
+              294,
+              295,
+              397,
+              733,
+              1172,
+              1598,
+              1760,
+              1809,
+              2999,
+              3025,
+              3105,
+              3670,
+              3671,
+              3677,
+              3738
+            ]
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": true,
+          "kwargs": {
+            "batch_id": "features_stats_source-features_stats",
+            "column": "row_mean",
+            "min_value": 0.0,
+            "max_value": 1.0
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": true,
+          "kwargs": {
+            "batch_id": "features_stats_source-features_stats",
+            "column": "row_min",
+            "min_value": 0.0
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        },
+        {
+          "expectation_type": "expect_column_values_to_be_between",
+          "success": true,
+          "kwargs": {
+            "batch_id": "features_stats_source-features_stats",
+            "column": "row_max",
+            "min_value": 0.0,
+            "max_value": 10.0
+          },
+          "result": {
+            "element_count": 7154,
+            "unexpected_count": 0,
+            "unexpected_percent": 0.0,
+            "partial_unexpected_list": [],
+            "missing_count": 0,
+            "missing_percent": 0.0,
+            "unexpected_percent_total": 0.0,
+            "unexpected_percent_nonmissing": 0.0,
+            "partial_unexpected_counts": [],
+            "partial_unexpected_index_list": []
+          }
+        }
+      ],
+      "result_url": null
+    }
+  ]
+}

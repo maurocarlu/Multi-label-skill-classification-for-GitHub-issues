@@ -1,0 +1,5 @@
+outs:
+- md5: bd94d38e415f8dc2aaee3f60b6776483
+  size: 6708
+  hash: md5
+  path: label_names.pkl

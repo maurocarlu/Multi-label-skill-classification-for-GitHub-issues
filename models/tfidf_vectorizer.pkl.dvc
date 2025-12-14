@@ -1,0 +1,5 @@
+outs:
+- md5: 6f8eab4e3e9dbb44a65d6387e061d7ac
+  size: 76439
+  hash: md5
+  path: tfidf_vectorizer.pkl

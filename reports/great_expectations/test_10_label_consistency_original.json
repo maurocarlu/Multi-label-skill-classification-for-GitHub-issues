@@ -1,0 +1,828 @@
+{
+  "success": false,
+  "label_consistency": {
+    "n_duplicate_groups_checked": 175,
+    "n_conflicting_groups": 174,
+    "conflicting_groups": [
+      {
+        "indices": [
+          5,
+          2351,
+          2679,
+          2705,
+          2725,
+          2748,
+          2768,
+          3637,
+          3949,
+          4049,
+          5110,
+          5149,
+          6768,
+          6862,
+          7059
+        ],
+        "n_duplicates": 15
+      },
+      {
+        "indices": [
+          68,
+          5409
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          74,
+          76
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          172,
+          4480
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          225,
+          286,
+          288,
+          292,
+          293,
+          294,
+          295,
+          397,
+          733,
+          1172,
+          1598,
+          1760,
+          1809,
+          2999,
+          3025,
+          3105,
+          3670,
+          3671,
+          3677,
+          3738,
+          3743,
+          3753,
+          3775,
+          3795,
+          3819,
+          3837,
+          3844,
+          3874,
+          3928,
+          3982,
+          4059,
+          4173,
+          4486,
+          4632,
+          5056,
+          5103,
+          5161,
+          5498,
+          5512
+        ],
+        "n_duplicates": 39
+      },
+      {
+        "indices": [
+          256,
+          300,
+          430
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          259,
+          429
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          280,
+          2212,
+          2337,
+          2601,
+          2719,
+          3387
+        ],
+        "n_duplicates": 6
+      },
+      {
+        "indices": [
+          287,
+          3120,
+          3319,
+          3420,
+          3433,
+          3500,
+          3542,
+          3546,
+          3550,
+          3553,
+          3564,
+          3577,
+          3627
+        ],
+        "n_duplicates": 13
+      },
+      {
+        "indices": [
+          333,
+          334,
+          336,
+          416,
+          417,
+          486,
+          497,
+          2884,
+          4603
+        ],
+        "n_duplicates": 9
+      },
+      {
+        "indices": [
+          380,
+          477
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          385,
+          549,
+          5891,
+          5892
+        ],
+        "n_duplicates": 4
+      },
+      {
+        "indices": [
+          395,
+          3194,
+          5327
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          450,
+          6007,
+          6036
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          461,
+          1199,
+          1200,
+          1201,
+          1202,
+          4333
+        ],
+        "n_duplicates": 6
+      },
+      {
+        "indices": [
+          511,
+          5369,
+          6668
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          539,
+          540
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          639,
+          813,
+          839
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          683,
+          687,
+          726,
+          742,
+          758,
+          840
+        ],
+        "n_duplicates": 6
+      },
+      {
+        "indices": [
+          720,
+          721
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          822,
+          2204,
+          5515
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          875,
+          889,
+          907
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          880,
+          882,
+          896
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          988,
+          4487
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          993,
+          2797,
+          3206,
+          4335,
+          6046,
+          6337,
+          6956
+        ],
+        "n_duplicates": 7
+      },
+      {
+        "indices": [
+          1011,
+          1018
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1023,
+          1024
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1088,
+          1096
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1097,
+          1795
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1110,
+          1506,
+          1773
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          1164,
+          1165
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1237,
+          1627
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1317,
+          1318
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1390,
+          1391
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1413,
+          1424
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1423,
+          1425
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1503,
+          1504
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1520,
+          3756
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1617,
+          1857
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          1630,
+          1641
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2000,
+          2002
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2065,
+          2066
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2068,
+          2069
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2072,
+          2073
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2105,
+          2108
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2107,
+          2371,
+          3056,
+          3179,
+          4020,
+          4028,
+          4051,
+          5490,
+          5497,
+          5507
+        ],
+        "n_duplicates": 10
+      },
+      {
+        "indices": [
+          2255,
+          2257
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2303,
+          2306
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2304,
+          2305
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2409,
+          3860
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2423,
+          2425
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2454,
+          2463,
+          2830
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          2470,
+          2802
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2487,
+          2563
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2548,
+          2562
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2565,
+          2571
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2575,
+          5089
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2580,
+          4073
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2713,
+          2806
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2760,
+          4131
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2774,
+          2778
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          2898,
+          6674,
+          6690
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          2916,
+          3606,
+          6680
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          2981,
+          3129,
+          4058,
+          4723,
+          6868
+        ],
+        "n_duplicates": 5
+      },
+      {
+        "indices": [
+          3049,
+          4086,
+          4489,
+          6757,
+          6789,
+          6886,
+          6997,
+          7131
+        ],
+        "n_duplicates": 8
+      },
+      {
+        "indices": [
+          3089,
+          3320
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3166,
+          3168
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3233,
+          3234
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3309,
+          3311,
+          3312
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          3317,
+          3790
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3429,
+          3431
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3451,
+          3832,
+          4010
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          3488,
+          3498
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3624,
+          3633
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3678,
+          3679
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3683,
+          3684
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3722,
+          3772
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3752,
+          5634
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3778,
+          6442
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3826,
+          3827
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3899,
+          6574
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3966,
+          3967
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          3972,
+          3998
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4328,
+          4329
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4339,
+          4340
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4408,
+          4425
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4441,
+          5158,
+          6678
+        ],
+        "n_duplicates": 3
+      },
+      {
+        "indices": [
+          4497,
+          4505
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4560,
+          4561
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4590,
+          4593
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4662,
+          4673
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4688,
+          4888
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4724,
+          4748
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4728,
+          4778
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4763,
+          5093
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4769,
+          4776
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4777,
+          4807
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4784,
+          5017
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          4961,
+          4963
+        ],
+        "n_duplicates": 2
+      },
+      {
+        "indices": [
+          5041,
+          5042
+        ],
+        "n_duplicates": 2
+      }
+    ]
+  }
+}

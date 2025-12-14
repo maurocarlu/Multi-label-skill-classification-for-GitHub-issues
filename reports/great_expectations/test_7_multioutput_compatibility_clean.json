@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "label_structure": {
+    "n_label_columns": 137,
+    "avg_labels_per_sample": 33.703259005145796,
+    "multilabel_samples": 2326,
+    "multilabel_percentage": 0.9974271012006861,
+    "min_labels_per_sample": 1,
+    "max_labels_per_sample": 100
+  },
+  "multioutput_compatible": true,
+  "mlsmote_viable": true
+}

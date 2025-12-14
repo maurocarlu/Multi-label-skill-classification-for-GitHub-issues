@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "train_test_separation": {
+    "n_train_samples": 2332,
+    "n_test_samples": 584,
+    "n_overlapping_samples": 0,
+    "leakage_percentage": 0.0,
+    "overlapping_indices": []
+  }
+}

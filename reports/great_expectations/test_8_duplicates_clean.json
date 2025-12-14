@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "duplicate_check": {
+    "n_total_samples": 2332,
+    "n_unique_samples": 2332,
+    "n_duplicates": 0,
+    "duplicate_percentage": 0.0,
+    "duplicate_indices": []
+  }
+}
