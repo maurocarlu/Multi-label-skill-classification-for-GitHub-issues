@@ -30,10 +30,10 @@ EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 # API Configuration - which model to use for predictions
 API_CONFIG = {
     # Model file to load (without path, just filename)
-    "model_name": "random_forest_embedding_gridsearch.pkl",
+    "model_name": "random_forest_tfidf_gridsearch.pkl",
     # Feature type: "tfidf" or "embedding"
     # This determines how text is transformed before prediction
-    "feature_type": "embedding",
+    "feature_type": "tfidf",
 }
 
 # Training configuration
