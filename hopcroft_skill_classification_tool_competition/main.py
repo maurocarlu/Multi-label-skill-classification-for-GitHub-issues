@@ -194,6 +194,9 @@ async def predict_skills(issue: IssueInput) -> PredictionRecord:
         )
 
     except Exception as e:
+        import traceback
+
+        traceback.print_exc()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Prediction failed: {str(e)}",
