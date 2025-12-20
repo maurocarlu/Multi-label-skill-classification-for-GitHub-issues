@@ -31,6 +31,9 @@ dvc pull models/random_forest_tfidf_gridsearch.pkl.dvc \
          models/tfidf_vectorizer.pkl.dvc \
          models/label_names.pkl.dvc
 
+# Create Nginx temp directories
+mkdir -p /tmp/client_temp /tmp/proxy_temp /tmp/fastcgi_temp /tmp/uwsgi_temp /tmp/scgi_temp
+
 echo "Starting FastAPI application in background..."
 uvicorn hopcroft_skill_classification_tool_competition.main:app --host 127.0.0.1 --port 8000 &
 
@@ -41,6 +44,9 @@ sleep 10
 echo "Starting Nginx reverse proxy..."
 nginx -c /app/nginx.conf -g "daemon off;" &
 
+echo "Waiting for Nginx to initialize..."
+sleep 2
+
 echo "Starting Streamlit application..."
-export API_BASE_URL="http://localhost:7860" # Use the proxy URL for the GUI if needed, or stick to 8000
+export API_BASE_URL="http://127.0.0.1:8000"
 streamlit run hopcroft_skill_classification_tool_competition/streamlit_app.py --server.port 8501 --server.address 127.0.0.1
