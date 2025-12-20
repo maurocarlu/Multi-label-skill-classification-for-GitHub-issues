@@ -75,4 +75,8 @@ curl -v http://127.0.0.1:8000/health || echo "FastAPI health check failed!"
 
 echo "$(date) - Starting Streamlit application on 0.0.0.0:8501..."
 export API_BASE_URL="http://127.0.0.1:8000"
-streamlit run hopcroft_skill_classification_tool_competition/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+streamlit run hopcroft_skill_classification_tool_competition/streamlit_app.py \
+    --server.port 8501 \
+    --server.address 0.0.0.0 \
+    --server.enableCORS=false \
+    --server.enableXsrfProtection=false
