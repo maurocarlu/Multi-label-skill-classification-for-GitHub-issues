@@ -5,6 +5,7 @@ colorFrom: blue
 colorTo: green
 sdk: docker
 app_port: 7860
+api_docs_url: /docs
 ---
 
 # Hopcroft_Skill-Classification-Tool-Competition

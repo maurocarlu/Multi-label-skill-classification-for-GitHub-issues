@@ -11,6 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update && apt-get install -y \
     git \
     dos2unix \
+    nginx \
     && rm -rf /var/lib/apt/lists/*
 
 # Create a non-root user

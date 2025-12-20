@@ -32,12 +32,15 @@ dvc pull models/random_forest_tfidf_gridsearch.pkl.dvc \
          models/label_names.pkl.dvc
 
 echo "Starting FastAPI application in background..."
-uvicorn hopcroft_skill_classification_tool_competition.main:app --host 0.0.0.0 --port 8000 &
+uvicorn hopcroft_skill_classification_tool_competition.main:app --host 127.0.0.1 --port 8000 &
 
 # Wait for API to start
 echo "Waiting for API to start..."
 sleep 10
 
+echo "Starting Nginx reverse proxy..."
+nginx -c /app/nginx.conf -g "daemon off;" &
+
 echo "Starting Streamlit application..."
-export API_BASE_URL="http://localhost:8000"
-streamlit run hopcroft_skill_classification_tool_competition/streamlit_app.py --server.port 7860 --server.address 0.0.0.0
+export API_BASE_URL="http://localhost:7860" # Use the proxy URL for the GUI if needed, or stick to 8000
+streamlit run hopcroft_skill_classification_tool_competition/streamlit_app.py --server.port 8501 --server.address 127.0.0.1
