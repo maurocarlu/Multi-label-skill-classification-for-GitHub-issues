@@ -54,5 +54,4 @@ We used Better Stack Uptime to monitor the availability of the production deploy
 - Email notifications are enabled for failures.
 - A failure scenario was tested to confirm Better Stack reports the server error details.
 
-**Evidence**
 - Screenshots are available in `monitoring/screenshots/`.
