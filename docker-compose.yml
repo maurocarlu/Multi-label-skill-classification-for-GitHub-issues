@@ -72,7 +72,7 @@ services:
       - hopcroft-net
     restart: unless-stopped
 
-grafana:
+  grafana:
     image: grafana/grafana:latest
     container_name: grafana
     ports:
@@ -82,7 +82,6 @@ grafana:
       - GF_SECURITY_ADMIN_PASSWORD=admin
       - GF_USERS_ALLOW_SIGN_UP=false
       - GF_SERVER_ROOT_URL=http://localhost:3000
-      - GF_INSTALL_PLUGINS=grafana-piechart-panel
     volumes:
       # Provisioning: auto-configure datasources and dashboards
       - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
@@ -101,7 +100,7 @@ grafana:
       timeout: 10s
       retries: 3
 
-pushgateway:
+  pushgateway:
     image: prom/pushgateway:latest
     container_name: pushgateway
     ports:

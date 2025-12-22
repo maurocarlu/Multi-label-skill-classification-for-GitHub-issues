@@ -1,5 +1,5 @@
 """
-Data Drift Detection using Alibi Detect.
+Data Drift Detection using Scipy KS Test.
 Detects distribution shifts between baseline and new data.
 """
 
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 from datetime import datetime
-from alibi_detect.cd import KSDrift
+from scipy.stats import ks_2samp
 from typing import Dict, Tuple
 
 # Configuration
@@ -73,7 +73,7 @@ def load_new_data() -> np.ndarray:
 
 def run_drift_detection(X_baseline: np.ndarray, X_new: np.ndarray) -> Dict:
     """
-    Run Kolmogorov-Smirnov drift detection.
+    Run Kolmogorov-Smirnov drift detection using scipy.
     
     Args:
         X_baseline: Reference data
@@ -86,24 +86,30 @@ def run_drift_detection(X_baseline: np.ndarray, X_new: np.ndarray) -> Dict:
     print("Running Drift Detection (Kolmogorov-Smirnov Test)")
     print("=" * 60)
     
-    # Initialize detector
-    cd = KSDrift(
-        X_baseline,
-        p_val=P_VALUE_THRESHOLD,
-        alternative='two-sided',
-        correction='bonferroni'  # Multiple testing correction
-    )
+    # Run KS test for each feature
+    p_values = []
+    distances = []
     
-    # Run detection
-    preds = cd.predict(X_new)
+    for i in range(X_baseline.shape[1]):
+        statistic, p_value = ks_2samp(X_baseline[:, i], X_new[:, i])
+        p_values.append(p_value)
+        distances.append(statistic)
+    
+    # Aggregate results
+    min_p_value = np.min(p_values)
+    max_distance = np.max(distances)
+    
+    # Apply Bonferroni correction for multiple testing
+    adjusted_threshold = P_VALUE_THRESHOLD / X_baseline.shape[1]
+    drift_detected = min_p_value < adjusted_threshold
     
     # Extract results
     results = {
         "timestamp": datetime.now().isoformat(),
-        "drift_detected": int(preds['data']['is_drift']),
-        "p_value": float(preds['data']['p_val']),
-        "threshold": P_VALUE_THRESHOLD,
-        "distance": float(preds['data']['distance']),
+        "drift_detected": int(drift_detected),
+        "p_value": float(min_p_value),
+        "threshold": adjusted_threshold,
+        "distance": float(max_distance),
         "baseline_samples": X_baseline.shape[0],
         "new_samples": X_new.shape[0],
         "num_features": X_baseline.shape[1]
@@ -112,7 +118,7 @@ def run_drift_detection(X_baseline: np.ndarray, X_new: np.ndarray) -> Dict:
     # Print results
     print(f"\nResults:")
     print(f"   Drift Detected: {'YES' if results['drift_detected'] else 'NO'}")
-    print(f"   P-Value: {results['p_value']:.6f} (threshold: {P_VALUE_THRESHOLD})")
+    print(f"   P-Value: {results['p_value']:.6f} (adjusted threshold: {adjusted_threshold:.6f})")
     print(f"   Distance: {results['distance']:.6f}")
     print(f"   Baseline: {X_baseline.shape[0]} samples")
     print(f"   New Data: {X_new.shape[0]} samples")

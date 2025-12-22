@@ -6,6 +6,7 @@ This script samples representative data from the training set.
 import pickle
 import pandas as pd
 import numpy as np
+import sqlite3
 from pathlib import Path
 from sklearn.model_selection import train_test_split
 
@@ -16,14 +17,21 @@ BASELINE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def load_training_data():
-    """Load the original training dataset."""
-    # Adjust path to your actual data
-    data_path = PROJECT_ROOT / "data" / "train.csv"
+    """Load the original training dataset from SQLite database."""
+    # Load from SQLite database
+    db_path = PROJECT_ROOT / "data" / "raw" / "skillscope_data.db"
     
-    if not data_path.exists():
-        raise FileNotFoundError(f"Training data not found at {data_path}")
+    if not db_path.exists():
+        raise FileNotFoundError(f"Database not found at {db_path}")
     
-    df = pd.read_csv(data_path)
+    print(f"Loading data from database: {db_path}")
+    conn = sqlite3.connect(db_path)
+    
+    # Load from the main table
+    query = "SELECT * FROM nlbse_tool_competition_data_by_issue LIMIT 10000"
+    df = pd.read_sql_query(query, conn)
+    conn.close()
+    
     print(f"Loaded {len(df)} training samples")
     return df
 
@@ -61,10 +69,14 @@ def extract_features(df):
     Should match the features used by your model.
     """
     
-    feature_columns = [col for col in df.columns if col not in ['label', 'id', 'timestamp']]
+    # Select only numeric columns, exclude labels and IDs
+    numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
+    exclude_cols = ['label', 'id', 'timestamp', 'issue_id', 'file_id', 'method_id', 'class_id']
+    feature_columns = [col for col in numeric_cols if col not in exclude_cols]
+    
     X = df[feature_columns].values
     
-    print(f"Extracted {X.shape[1]} features from {X.shape[0]} samples")
+    print(f"Extracted {X.shape[1]} numeric features from {X.shape[0]} samples")
     return X
 
 
