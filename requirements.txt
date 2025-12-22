@@ -66,3 +66,5 @@ pytest-json-report
 
 # GUI
 streamlit>=1.28.0
+
+alibi-detect>=0.11.4
