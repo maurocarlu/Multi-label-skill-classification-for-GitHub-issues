@@ -22,9 +22,17 @@ import os
 import time
 from typing import List
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, status, Request, Response
 from fastapi.responses import JSONResponse, RedirectResponse
 import mlflow
+from prometheus_client import (
+    CONTENT_TYPE_LATEST,
+    Counter,
+    Gauge,
+    Histogram,
+    Summary,
+    generate_latest,
+)
 from pydantic import ValidationError
 
 from hopcroft_skill_classification_tool_competition.api_models import (
@@ -39,6 +47,34 @@ from hopcroft_skill_classification_tool_competition.api_models import (
 )
 from hopcroft_skill_classification_tool_competition.config import MLFLOW_CONFIG
 from hopcroft_skill_classification_tool_competition.modeling.predict import SkillPredictor
+
+# Define Prometheus Metrics
+# Counter: Total number of requests
+REQUESTS_TOTAL = Counter(
+    "hopcroft_requests_total",
+    "Total number of requests",
+    ["method", "endpoint", "http_status"],
+)
+
+# Histogram: Request duration
+REQUEST_DURATION_SECONDS = Histogram(
+    "hopcroft_request_duration_seconds",
+    "Request duration in seconds",
+    ["method", "endpoint"],
+)
+
+# Gauge: In-progress requests
+IN_PROGRESS_REQUESTS = Gauge(
+    "hopcroft_in_progress_requests",
+    "Number of requests currently in progress",
+    ["method", "endpoint"],
+)
+
+# Summary: Model prediction time
+MODEL_PREDICTION_SECONDS = Summary(
+    "hopcroft_prediction_processing_seconds",
+    "Time spent processing model predictions",
+)
 
 predictor = None
 model_version = "1.0.0"
@@ -83,6 +119,43 @@ app = FastAPI(
     redoc_url="/redoc",
     lifespan=lifespan,
 )
+
+
+@app.middleware("http")
+async def monitor_requests(request: Request, call_next):
+    """Middleware to collect Prometheus metrics for each request."""
+    method = request.method
+    # Use a simplified path or template if possible to avoid high cardinality
+    # For now, using request.url.path is acceptable for this scale
+    endpoint = request.url.path
+
+    IN_PROGRESS_REQUESTS.labels(method=method, endpoint=endpoint).inc()
+    start_time = time.time()
+
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        REQUESTS_TOTAL.labels(
+            method=method, endpoint=endpoint, http_status=status_code
+        ).inc()
+        return response
+    except Exception as e:
+        REQUESTS_TOTAL.labels(
+            method=method, endpoint=endpoint, http_status=500
+        ).inc()
+        raise e
+    finally:
+        duration = time.time() - start_time
+        REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(
+            duration
+        )
+        IN_PROGRESS_REQUESTS.labels(method=method, endpoint=endpoint).dec()
+
+
+@app.get("/metrics", tags=["Observability"])
+async def metrics():
+    """Expose Prometheus metrics."""
+    return Response(content=generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
 @app.get("/", tags=["Root"])
@@ -143,9 +216,11 @@ async def predict_skills(issue: IssueInput) -> PredictionRecord:
 
         # Combine text fields if needed, or just use issue_text
         # The predictor expects a single string
+        # The predictor expects a single string
         full_text = f"{issue.issue_text} {issue.issue_description or ''} {issue.repo_name or ''}"
 
-        predictions_data = predictor.predict(full_text)
+        with MODEL_PREDICTION_SECONDS.time():
+            predictions_data = predictor.predict(full_text)
 
         # Convert to Pydantic models
         predictions = [
