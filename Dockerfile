@@ -37,14 +37,14 @@ COPY --chown=user:user . .
 RUN chown -R user:user /app
 
 # Fix line endings and permissions for the start script
-RUN dos2unix scripts/start_space.sh && \
-    chmod +x scripts/start_space.sh
+RUN dos2unix docker/scripts/start_space.sh && \
+    chmod +x docker/scripts/start_space.sh
 
 # Install the project itself
 RUN pip install --no-cache-dir .
 
 # Make start script executable
-RUN chmod +x scripts/start_space.sh
+RUN chmod +x docker/scripts/start_space.sh
 
 # Switch to non-root user
 USER user
@@ -53,4 +53,4 @@ USER user
 EXPOSE 7860
 
 # Command to run the application
-CMD ["./scripts/start_space.sh"]
+CMD ["./docker/scripts/start_space.sh"]
