@@ -22,7 +22,7 @@ import os
 import time
 from typing import List
 
-from fastapi import FastAPI, HTTPException, status, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse, RedirectResponse
 import mlflow
 from prometheus_client import (
@@ -135,20 +135,14 @@ async def monitor_requests(request: Request, call_next):
     try:
         response = await call_next(request)
         status_code = response.status_code
-        REQUESTS_TOTAL.labels(
-            method=method, endpoint=endpoint, http_status=status_code
-        ).inc()
+        REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, http_status=status_code).inc()
         return response
     except Exception as e:
-        REQUESTS_TOTAL.labels(
-            method=method, endpoint=endpoint, http_status=500
-        ).inc()
+        REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, http_status=500).inc()
         raise e
     finally:
         duration = time.time() - start_time
-        REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(
-            duration
-        )
+        REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(duration)
         IN_PROGRESS_REQUESTS.labels(method=method, endpoint=endpoint).dec()
 
 
