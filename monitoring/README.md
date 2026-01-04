@@ -49,6 +49,11 @@ We used Better Stack Uptime to monitor the availability of the production deploy
 - https://dacrow13-hopcroft-skill-classification.hf.space/openapi.json
 - https://dacrow13-hopcroft-skill-classification.hf.space/docs
 
+## Prometheus on Hugging Face Space
+
+Prometheus is also running directly on the Hugging Face Space and is accessible at:
+- https://dacrow13-hopcroft-skill-classification.hf.space/prometheus/
+
 **Checks and alerts**
 - Monitors are configured to run from multiple locations.
 - Email notifications are enabled for failures.

@@ -19,8 +19,8 @@ class SkillClassificationUser(HttpUser):
     """
     
     # Default host for the API (can be overridden via --host flag or Web UI)
-    # Use http://localhost:8080 for Docker or http://localhost:8000 for local dev
-    host = "http://localhost:8080"
+    # HuggingFace Spaces URL (or use http://localhost:8080 for Docker, http://localhost:8000 for local dev)
+    host = "https://dacrow13-hopcroft-skill-classification.hf.space"
     
     # Wait between 1 and 5 seconds between tasks to simulate real user behavior
     wait_time = between(1, 5)
