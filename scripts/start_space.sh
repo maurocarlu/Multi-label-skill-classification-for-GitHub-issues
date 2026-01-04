@@ -81,6 +81,12 @@ prometheus \
     --web.route-prefix=/prometheus/ \
     >> /tmp/prometheus.log 2>&1 &
 
+# Start Grafana
+echo "Starting Grafana..."
+grafana-server --homepath=/usr/share/grafana \
+    --config=/etc/grafana/grafana.ini \
+    web &
+
 echo "$(date) - Starting Nginx reverse proxy..."
 if ! command -v nginx &> /dev/null; then
     echo "$(date) - ERROR: nginx not found in PATH"
