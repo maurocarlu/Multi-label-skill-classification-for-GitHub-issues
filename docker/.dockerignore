@@ -27,5 +27,5 @@ notebooks/
 reports/
 docs/
 tests/
-scripts/
-!scripts/start_space.sh
+docker/scripts/
+!docker/scripts/start_space.sh

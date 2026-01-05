@@ -106,7 +106,7 @@ if ! command -v nginx &> /dev/null; then
     echo "$(date) - ERROR: nginx not found in PATH"
     exit 1
 fi
-nginx -c /app/nginx.conf -g "daemon off;" >> /tmp/nginx_startup.log 2>&1 &
+nginx -c /app/docker/nginx.conf -g "daemon off;" >> /tmp/nginx_startup.log 2>&1 &
 
 echo "$(date) - Waiting for Nginx to initialize..."
 sleep 5

@@ -249,13 +249,87 @@ make test-api-list          # List predictions
 #### Docker
 Build and run the API in a container:
 ```bash
-docker build -t hopcroft-api .
+docker build -f docker/Dockerfile -t hopcroft-api .
 docker run --rm --name hopcroft-api -p 8080:8080 hopcroft-api
 ```
 
 Endpoints:
 - Swagger UI: [http://localhost:8080/docs](http://localhost:8080/docs)
 - Health check: [http://localhost:8080/health](http://localhost:8080/health)
+
+### Milestone 5 (Deployment)
+We implemented a complete containerized deployment pipeline for production-ready delivery:
+
+1. **Docker Containerization**
+    - `docker/Dockerfile`: Multi-stage Python 3.10 slim image with non-root user, system dependencies (git, nginx, curl), DVC integration, and automated startup script.
+    - `docker/Dockerfile.streamlit`: Lightweight container for Streamlit GUI with minimal dependencies.
+    - `docker/.dockerignore`: Optimized build context excluding unnecessary files.
+
+2. **Docker Compose Orchestration**
+    - Multi-service architecture: API backend (`hopcroft-api`), Streamlit frontend (`hopcroft-gui`), and monitoring stack.
+    - Bridge network (`hopcroft-net`) for inter-service communication.
+    - Health checks with automatic restart policies.
+    - Bind mounts for development hot-reload, named volumes for persistent storage (`hopcroft-logs`).
+
+3. **Hugging Face Spaces Deployment**
+    - Docker SDK configuration with port 7860.
+    - `docker/scripts/start_space.sh`: Automated startup script that configures DVC credentials, pulls models from DagsHub, and starts FastAPI + Streamlit + Nginx.
+    - Secrets management via HF Spaces Variables (`DAGSHUB_USERNAME`, `DAGSHUB_TOKEN`).
+    - Live deployment: `https://huggingface.co/spaces/se4ai2526-uniba/Hopcroft`
+
+4. **Nginx Reverse Proxy**
+    - `docker/nginx.conf`: Routes traffic to API (port 8000) and Streamlit (port 8501) on single port 7860.
+    - Path-based routing for API docs, metrics, and web interface.
+
+5. **Environment Configuration**
+    - `.env.example` template with MLflow and DagsHub credentials.
+    - Automatic environment variable injection via `env_file` directive.
+
+### Milestone 6 (Monitoring)
+We implemented comprehensive observability and load testing infrastructure:
+
+1. **Prometheus Metrics Collection**
+    - `prometheus.yml`: Scrape configuration for API metrics (10s interval), self-monitoring, and Pushgateway.
+    - Custom metrics: `hopcroft_requests_total`, `hopcroft_request_duration_seconds`, `hopcroft_in_progress_requests`, `hopcroft_prediction_processing_seconds`.
+    - PromQL queries for request rate, latency percentiles, and in-progress tracking.
+
+2. **Grafana Dashboards**
+    - Auto-provisioned datasources and dashboards via `provisioning/` directory.
+    - `hopcroft_dashboard.json`: Real-time visualization of API request rate, latency, drift status, and p-value metrics.
+    - Credentials: `admin/admin` on port 3000.
+
+3. **Alerting System**
+    - `alert_rules.yml`: Prometheus alert rules for `ServiceDown`, `HighErrorRate` (>10% 5xx), `SlowRequests` (p95 > 2s).
+    - Alertmanager configuration with severity-based routing and inhibition rules.
+    - Webhook integration for alert notifications.
+
+4. **Data Drift Detection**
+    - `prepare_baseline.py`: Extracts 1000-sample reference dataset from training data.
+    - `run_drift_check.py`: Kolmogorov-Smirnov two-sample test with Bonferroni correction (p < 0.05).
+    - Metrics pushed to Pushgateway: `drift_detected`, `drift_p_value`, `drift_distance`, `drift_check_timestamp`.
+    - JSON reports saved to `monitoring/drift/reports/`.
+
+5. **Locust Load Testing**
+    - `locustfile.py`: Simulated user behavior with weighted tasks (60% single prediction, 20% batch, 20% monitoring).
+    - Configurable wait times (1-5s) for realistic traffic simulation.
+    - Web UI on port 8089, headless mode support, CSV export for results.
+    - Pre-configured for HF Spaces and local Docker environments.
+
+6. **Uptime Monitoring (Better Stack)**
+    - External monitoring of production endpoints (`/health`, `/openapi.json`, `/docs`).
+    - Multi-location checks with email notifications.
+    - Incident tracking and resolution screenshots in `monitoring/screenshots/`.
+
+7. **CI/CD Pipeline**
+    - `.github/workflows/ci.yml`: GitHub Actions workflow triggered on push/PR to main and feature branches.
+    - Jobs: Ruff linting, pytest unit tests with HTML reports, DVC model pulling, Docker image build.
+    - Secrets: `DAGSHUB_USERNAME`, `DAGSHUB_TOKEN` for model access.
+    - Disk space optimization for CI runner.
+
+8. **Pushgateway Integration**
+    - Collects metrics from short-lived jobs (drift detection scripts).
+    - Persistent storage with 5-minute intervals.
+    - Scraped by Prometheus for long-term storage and Grafana visualization.
 
 ---
 
@@ -283,7 +357,7 @@ Docker Compose orchestrates both the **API backend** and **Streamlit GUI** servi
 #### 1. Build and Start All Services
 Build both images and start the containers:
 ```bash
-docker-compose up -d --build
+docker compose -f docker/docker-compose.yml up -d --build
 ```
 
 | Flag | Description |
@@ -299,7 +373,7 @@ docker-compose up -d --build
 #### 2. Stop All Services
 Stop and remove containers and networks:
 ```bash
-docker-compose down
+docker compose -f docker/docker-compose.yml down
 ```
 
 | Flag | Description |
@@ -310,19 +384,19 @@ docker-compose down
 #### 3. Restart Services
 After updating `.env` or configuration files:
 ```bash
-docker-compose restart
+docker compose -f docker/docker-compose.yml restart
 ```
 
 Or for a full restart with environment reload:
 ```bash
-docker-compose down
-docker-compose up -d
+docker compose -f docker/docker-compose.yml down
+docker compose -f docker/docker-compose.yml up -d
 ```
 
 #### 4. Check Status
 View the status of all running services:
 ```bash
-docker-compose ps
+docker compose -f docker/docker-compose.yml ps
 ```
 
 Or use Docker commands:
@@ -333,13 +407,13 @@ docker ps
 #### 5. View Logs
 Tail logs from both services in real-time:
 ```bash
-docker-compose logs -f
+docker compose -f docker/docker-compose.yml logs -f
 ```
 
 View logs from a specific service:
 ```bash
-docker-compose logs -f hopcroft-api
-docker-compose logs -f hopcroft-gui
+docker compose -f docker/docker-compose.yml logs -f hopcroft-api
+docker compose -f docker/docker-compose.yml logs -f hopcroft-gui
 ```
 
 | Flag | Description |
@@ -350,8 +424,8 @@ docker-compose logs -f hopcroft-gui
 #### 6. Execute Commands in Container
 Open an interactive shell inside a running container:
 ```bash
-docker-compose exec hopcroft-api /bin/bash
-docker-compose exec hopcroft-gui /bin/bash
+docker compose -f docker/docker-compose.yml exec hopcroft-api /bin/bash
+docker compose -f docker/docker-compose.yml exec hopcroft-gui /bin/bash
 ```
 
 Examples of useful commands inside the API container:
@@ -375,9 +449,9 @@ printenv | grep MLFLOW
 **Docker Compose orchestrates two services:**
 
 ```
-docker-compose.yml
+docker/docker-compose.yml
 ├── hopcroft-api (FastAPI Backend)
-│   ├── Build: ./Dockerfile
+│   ├── Build: docker/Dockerfile
 │   ├── Port: 8080:8080
 │   ├── Network: hopcroft-net
 │   ├── Environment: .env (MLflow credentials)
@@ -387,7 +461,7 @@ docker-compose.yml
 │   └── Health Check: /health endpoint
 │
 ├── hopcroft-gui (Streamlit Frontend)
-│   ├── Build: ./Dockerfile.streamlit
+│   ├── Build: docker/Dockerfile.streamlit
 │   ├── Port: 8501:8501
 │   ├── Network: hopcroft-net
 │   ├── Environment: API_BASE_URL=http://hopcroft-api:8080
@@ -409,7 +483,7 @@ docker-compose.yml
 
 **hopcroft-api (FastAPI Backend)**
 - Purpose: FastAPI backend serving the ML model for skill classification
-- Image: Built from `Dockerfile`
+- Image: Built from `docker/Dockerfile`
 - Port: 8080 (maps to host 8080)
 - Features:
   - Random Forest model with embedding features
@@ -419,7 +493,7 @@ docker-compose.yml
 
 **hopcroft-gui (Streamlit Frontend)**
 - Purpose: Streamlit web interface for interactive predictions
-- Image: Built from `Dockerfile.streamlit`
+- Image: Built from `docker/Dockerfile.streamlit`
 - Port: 8501 (maps to host 8501)
 - Features:
   - User-friendly interface for skill prediction
@@ -441,7 +515,7 @@ docker-compose.yml
 - Use Dockerfile's CMD
 - GUI → API via Docker network
 
-For **production deployment**, modify `docker-compose.yml` to remove bind mounts and disable reload.
+For **production deployment**, modify `docker/docker-compose.yml` to remove bind mounts and disable reload.
 
 ### Troubleshooting
 
@@ -450,19 +524,19 @@ For **production deployment**, modify `docker-compose.yml` to remove bind mounts
 1. Wait 30-60 seconds for API to fully initialize and become healthy
 2. Refresh the GUI page (F5)
 3. Check API health: `curl http://localhost:8080/health`
-4. Check logs: `docker-compose logs hopcroft-api`
+4. Check logs: `docker compose -f docker/docker-compose.yml logs hopcroft-api`
 
 #### Issue: "500 Internal Server Error" on predictions
 **Solution:**
 1. Verify MLflow credentials in `.env` are correct
-2. Restart services: `docker-compose down && docker-compose up -d`
+2. Restart services: `docker compose -f docker/docker-compose.yml down && docker compose -f docker/docker-compose.yml up -d`
 3. Check environment variables: `docker exec hopcroft-api printenv | grep MLFLOW`
 
 #### Issue: Changes to code not reflected
 **Solution:**
 - For Python code changes: Auto-reload is enabled, wait a few seconds
-- For Dockerfile changes: Rebuild with `docker-compose up -d --build`
-- For `.env` changes: Restart with `docker-compose down && docker-compose up -d`
+- For Dockerfile changes: Rebuild with `docker compose -f docker/docker-compose.yml up -d --build`
+- For `.env` changes: Restart with `docker compose -f docker/docker-compose.yml down && docker compose -f docker/docker-compose.yml up -d`
 
 #### Issue: Port already in use
 **Solution:**
@@ -472,9 +546,9 @@ netstat -ano | findstr :8080
 netstat -ano | findstr :8501
 
 # Stop existing containers
-docker-compose down
+docker compose -f docker/docker-compose.yml down
 
-# Or change ports in docker-compose.yml
+# Or change ports in docker/docker-compose.yml
 ```
 
 
@@ -498,12 +572,12 @@ To enable the application to pull models from DagsHub via DVC, you must configur
 | `DAGSHUB_TOKEN` | Secret | Your DagsHub access token (Settings -> Tokens). |
 
 > [!IMPORTANT]
-> These secrets are injected into the container at runtime. The `scripts/start_space.sh` script uses them to authenticate DVC and pull the required model files (`.pkl`) before starting the API and GUI.
+> These secrets are injected into the container at runtime. The `docker/scripts/start_space.sh` script uses them to authenticate DVC and pull the required model files (`.pkl`) before starting the API and GUI.
 
 ### 3. Automated Startup
 The deployment follows this automated flow:
-1. **Dockerfile**: Builds the environment, installs dependencies, and sets up Nginx.
-2. **scripts/start_space.sh**: 
+1. **docker/Dockerfile**: Builds the environment, installs dependencies, and sets up Nginx.
+2. **docker/scripts/start_space.sh**: 
    - Configures DVC with your secrets.
    - Pulls models from the DagsHub remote.
    - Starts the **FastAPI** backend (port 8000).
@@ -531,7 +605,7 @@ The Streamlit GUI provides an interactive web interface for the skill classifica
 - Responsive design
 
 ### Usage
-1. Ensure both services are running: `docker-compose up -d`
+1. Ensure both services are running: `docker compose -f docker/docker-compose.yml up -d`
 2. Open the GUI in your browser: [http://localhost:8501](http://localhost:8501)
 3. Enter a GitHub issue description in the text area
 4. Click "Predict Skills" to get predictions
