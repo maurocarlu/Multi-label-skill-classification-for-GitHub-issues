@@ -52,6 +52,55 @@ for i in {1..30}; do
     sleep 2
 done
 
+echo "$(date) - Configuring and starting Prometheus..."
+# Create a config for the space
+cat <<EOF > /tmp/prometheus.yml
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'hopcroft-api'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['127.0.0.1:8000']
+    scrape_interval: 10s
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['127.0.0.1:9090']
+EOF
+
+# Start Prometheus
+# --web.external-url needs to match the path in Nginx
+prometheus \
+    --config.file=/tmp/prometheus.yml \
+    --storage.tsdb.path=/tmp/prometheus_data \
+    --web.listen-address=0.0.0.0:9090 \
+    --web.external-url=/prometheus/ \
+    --web.route-prefix=/prometheus/ \
+    >> /tmp/prometheus.log 2>&1 &
+
+# Start Grafana
+echo "$(date) - Starting Grafana..."
+grafana-server --homepath=/usr/share/grafana \
+    --config=/app/monitoring/grafana/grafana.ini \
+    cfg:default.paths.data=/tmp/grafana_data \
+    cfg:default.paths.logs=/tmp/grafana_logs \
+    cfg:default.paths.plugins=/usr/share/grafana/plugins \
+    >> /tmp/grafana.log 2>&1 &
+
+# Wait for Grafana to start
+echo "$(date) - Waiting for Grafana (20s)..."
+for i in {1..20}; do
+    if curl -s http://127.0.0.1:3000/api/health > /dev/null; then
+        echo "$(date) - Grafana is UP!"
+        break
+    fi
+    sleep 1
+done
+
+
 echo "$(date) - Starting Nginx reverse proxy..."
 if ! command -v nginx &> /dev/null; then
     echo "$(date) - ERROR: nginx not found in PATH"
