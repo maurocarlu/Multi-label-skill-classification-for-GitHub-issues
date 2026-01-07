@@ -50,9 +50,9 @@ graph TB
     
     subgraph "Serving Layer"
         F --> G[FastAPI Service]
-        G --> H[/predict]
-        G --> I[/predictions]
-        G --> J[/health]
+        G --> H["/predict"]
+        G --> I["/predictions"]
+        G --> J["/health"]
     end
     
     subgraph "Frontend"
@@ -163,7 +163,7 @@ curl -X POST "http://localhost:8080/predict" \
 
 ## Live Deployment
 
-- **Application**: https://huggingface.co/spaces/DaCrow13/Hopcroft-Skill-Classification
+- **Application**: https://dacrow13-hopcroft-skill-classification.hf.space
 - **MLflow**: https://dagshub.com/se4ai2526-uniba/Hopcroft/experiments
 - **Prometheus**: https://dacrow13-hopcroft-skill-classification.hf.space/prometheus/
 - **Grafana**: 

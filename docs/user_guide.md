@@ -122,7 +122,7 @@ streamlit run hopcroft_skill_classification_tool_competition/streamlit_app.py
 |-------------|-----|
 | Local (Docker) | http://localhost:8080 |
 | Local (Dev) | http://localhost:8000 |
-| Production (HF Spaces) | https://se4ai2526-uniba-hopcroft.hf.space |
+| Production (HF Spaces) | https://dacrow13-hopcroft-skill-classification.hf.space|
 
 ### Endpoints Overview
 
@@ -221,7 +221,7 @@ make test-api-all         # Run all API tests
 | Environment | URL |
 |-------------|-----|
 | Local (Docker) | http://localhost:8501 |
-| Production | https://se4ai2526-uniba-hopcroft.hf.space |
+| Production | https://dacrow13-hopcroft-skill-classification.hf.space |
 
 ### Features
 
