@@ -163,9 +163,10 @@ curl -X POST "http://localhost:8080/predict" \
 
 ## Live Deployment
 
-- **Application**: https://huggingface.co/spaces/se4ai2526-uniba/Hopcroft
-- **API Docs**: https://huggingface.co/spaces/se4ai2526-uniba/Hopcroft/docs
-- **MLflow**: https://dagshub.com/se4ai2526-uniba/Hopcroft.mlflow
+- **Application**: https://huggingface.co/spaces/DaCrow13/Hopcroft-Skill-Classification
+- **MLflow**: https://dagshub.com/se4ai2526-uniba/Hopcroft/experiments
+- **Prometheus**: https://dacrow13-hopcroft-skill-classification.hf.space/prometheus/
+- **Grafana**: 
 
 ---
 
