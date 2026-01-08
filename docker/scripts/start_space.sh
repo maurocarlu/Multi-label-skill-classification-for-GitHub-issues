@@ -82,6 +82,11 @@ prometheus \
     >> /tmp/prometheus.log 2>&1 &
 
 # Start Grafana
+if [ -n "$SPACE_ID" ]; then
+    echo "$(date) - Detected HF Space environment. Configuring Grafana Root URL..."
+    export GF_SERVER_ROOT_URL="https://huggingface.co/spaces/$SPACE_ID/grafana/"
+fi
+
 echo "$(date) - Starting Grafana..."
 grafana-server --homepath=/usr/share/grafana \
     --config=/app/monitoring/grafana/grafana.ini \
