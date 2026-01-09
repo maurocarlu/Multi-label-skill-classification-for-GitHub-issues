@@ -11,7 +11,7 @@ route:
 receivers:
   - name: "log-receiver"
     webhook_configs:
-      - url: "http://127.0.0.1:8000/health"
+      - url: "http://hopcroft-api:8080/health"
 
 inhibition_rules:
   - source_match:

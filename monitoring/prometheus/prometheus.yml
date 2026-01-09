@@ -12,13 +12,13 @@ alerting:
   alertmanagers:
     - static_configs:
         - targets:
-            - "127.0.0.1:9093"
+            - "alertmanager:9093"
 
 scrape_configs:
   - job_name: "hopcroft-api"
     metrics_path: "/metrics"
     static_configs:
-      - targets: ["127.0.0.1:8000"]
+      - targets: ["hopcroft-api:8080"]
     scrape_interval: 10s
 
   - job_name: "prometheus"
@@ -28,5 +28,5 @@ scrape_configs:
   - job_name: "pushgateway"
     honor_labels: true
     static_configs:
-      - targets: ["127.0.0.1:9091"]
+      - targets: ["pushgateway:9091"]
     scrape_interval: 30s
