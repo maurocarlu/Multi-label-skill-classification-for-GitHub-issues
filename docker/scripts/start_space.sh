@@ -53,23 +53,37 @@ for i in {1..30}; do
 done
 
 echo "$(date) - Configuring and starting Prometheus..."
-# Create a config for the space
-cat <<EOF > /tmp/prometheus.yml
-global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
+# Patch Grafana Datasource for Localhost (HF Space)
+# Replace prometheus:9090 with 127.0.0.1:9090 in all datasource configs
+find /etc/grafana/provisioning/datasources -name '*.yml' -exec sed -i 's/prometheus:9090/127.0.0.1:9090/g' {} +
 
-scrape_configs:
-  - job_name: 'hopcroft-api'
-    metrics_path: '/metrics'
-    static_configs:
-      - targets: ['127.0.0.1:8000']
-    scrape_interval: 10s
+# Copy production configs to /tmp for modification
+cp /etc/prometheus/prometheus.yml /tmp/prometheus.yml
+cp /etc/prometheus/alert_rules.yml /tmp/alert_rules.yml
+cp /etc/alertmanager/config.yml /tmp/alertmanager.yml
 
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['127.0.0.1:9090']
-EOF
+# Modify Prometheus config for local execution (replace docker-compose service names with localhost)
+# hopcroft-api:8080 -> 127.0.0.1:8000 (API runs on 8000 in Space)
+sed -i 's/hopcroft-api:8080/127.0.0.1:8000/g' /tmp/prometheus.yml
+# alertmanager:9093 -> 127.0.0.1:9093
+sed -i 's/alertmanager:9093/127.0.0.1:9093/g' /tmp/prometheus.yml
+# pushgateway:9091 -> 127.0.0.1:9091
+sed -i 's/pushgateway:9091/127.0.0.1:9091/g' /tmp/prometheus.yml
+# Fix alert_rules path to be absolute or relative to execution
+sed -i 's|"alert_rules.yml"|"/tmp/alert_rules.yml"|g' /tmp/prometheus.yml
+
+echo "$(date) - Starting Alertmanager..."
+alertmanager \
+    --config.file=/tmp/alertmanager.yml \
+    --storage.path=/tmp/alertmanager_data \
+    --web.route-prefix=/alertmanager/ \
+    >> /tmp/alertmanager.log 2>&1 &
+
+echo "$(date) - Starting Pushgateway..."
+pushgateway \
+    --persistence.file=/tmp/pushgateway_data \
+    --web.route-prefix=/pushgateway/ \
+    >> /tmp/pushgateway.log 2>&1 &
 
 # Determine Prometheus External URL
 # Always use relative path so it works on both huggingface.co and .hf.space domains

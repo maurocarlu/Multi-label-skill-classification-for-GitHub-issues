@@ -40,9 +40,26 @@ RUN wget https://github.com/prometheus/prometheus/releases/download/v2.45.0/prom
     mkdir -p /etc/prometheus /var/lib/prometheus && \
     rm -rf prometheus-*
 
-COPY monitoring/grafana/provisioning /etc/grafana/provisioning
-COPY monitoring/grafana/dashboards /var/lib/grafana/dashboards
-COPY monitoring/prometheus/prometheus.yml /etc/prometheus/prometheus.yml
+# Alertmanager
+RUN wget https://github.com/prometheus/alertmanager/releases/download/v0.25.0/alertmanager-0.25.0.linux-amd64.tar.gz && \
+    tar xvfz alertmanager-*.tar.gz && \
+    mv alertmanager-*/alertmanager /usr/local/bin/ && \
+    mv alertmanager-*/amtool /usr/local/bin/ && \
+    mkdir -p /etc/alertmanager /var/lib/alertmanager && \
+    rm -rf alertmanager-*
+
+# Pushgateway
+RUN wget https://github.com/prometheus/pushgateway/releases/download/v1.6.0/pushgateway-1.6.0.linux-amd64.tar.gz && \
+    tar xvfz pushgateway-*.tar.gz && \
+    mv pushgateway-*/pushgateway /usr/local/bin/ && \
+    rm -rf pushgateway-*
+
+COPY --chown=user monitoring/grafana/provisioning /etc/grafana/provisioning
+COPY --chown=user monitoring/grafana/dashboards /var/lib/grafana/dashboards
+COPY --chown=user monitoring/prometheus/prometheus.yml /etc/prometheus/prometheus.yml
+COPY --chown=user monitoring/prometheus/alert_rules.yml /etc/prometheus/alert_rules.yml
+COPY --chown=user monitoring/alertmanager/config.yml /etc/alertmanager/config.yml
+
 
 # Copy requirements first for caching
 COPY requirements.txt .
