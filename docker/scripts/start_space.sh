@@ -55,7 +55,7 @@ done
 echo "$(date) - Configuring and starting Prometheus..."
 # Patch Grafana Datasource for Localhost (HF Space)
 # Replace prometheus:9090 with 127.0.0.1:9090 in all datasource configs
-find /etc/grafana/provisioning/datasources -name '*.yml' -exec sed -i 's/prometheus:9090/127.0.0.1:9090/g' {} +
+find /app/monitoring/grafana/provisioning/datasources -name '*.yml' -exec sed -i 's/prometheus:9090/127.0.0.1:9090/g' {} +
 
 # Copy production configs to /tmp for modification
 cp /etc/prometheus/prometheus.yml /tmp/prometheus.yml
@@ -127,7 +127,7 @@ $GRAFANA_BIN --homepath=/usr/share/grafana \
     cfg:paths.data=/tmp/grafana_data \
     cfg:paths.logs=/tmp/grafana_logs \
     cfg:paths.plugins=/usr/share/grafana/plugins \
-    cfg:paths.provisioning=/etc/grafana/provisioning \
+    cfg:paths.provisioning=/app/monitoring/grafana/provisioning \
     cfg:server.root_url="$GRAFANA_ROOT_URL" \
     cfg:server.serve_from_sub_path=true \
     cfg:server.http_port=3000 \
