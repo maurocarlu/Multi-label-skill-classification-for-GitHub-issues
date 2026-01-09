@@ -75,8 +75,8 @@ COPY --chown=user:user . .
 # Ensure the user has permissions on the app directory (needed for dvc init if .dvc is missing)
 RUN chown -R user:user /app
 
-# Fix line endings and permissions for the start script
-RUN dos2unix docker/scripts/start_space.sh && \
+# Fix line endings and permissions for the start script and configs
+RUN find . -name "*.sh" -o -name "*.yml" -o -name "*.ini" -o -name "*.json" | xargs dos2unix && \
     chmod +x docker/scripts/start_space.sh
 
 # Install the project itself

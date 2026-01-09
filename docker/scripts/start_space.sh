@@ -194,5 +194,5 @@ for i in {1..30}; do
     sleep 2
 done
 
-echo "$(date) - Process started. Tailing Nginx logs for debug..."
-tail -f /tmp/nginx_startup.log /tmp/fastapi.log
+echo "$(date) - Process started. Tailing logs for debug..."
+tail -f /tmp/nginx_startup.log /tmp/fastapi.log /tmp/grafana.log /tmp/prometheus.log
