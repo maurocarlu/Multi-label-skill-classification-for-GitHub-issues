@@ -121,6 +121,7 @@ grafana-server --homepath=/usr/share/grafana \
     cfg:default.paths.data=/tmp/grafana_data \
     cfg:default.paths.logs=/tmp/grafana_logs \
     cfg:default.paths.plugins=/usr/share/grafana/plugins \
+    cfg:default.paths.provisioning=/etc/grafana/provisioning \
     cfg:server.root_url="$GRAFANA_ROOT_URL" \
     cfg:server.serve_from_sub_path=true \
     >> /tmp/grafana.log 2>&1 &
