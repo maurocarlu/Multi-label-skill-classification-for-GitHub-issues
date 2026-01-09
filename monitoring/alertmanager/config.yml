@@ -2,20 +2,20 @@ global:
   resolve_timeout: 5m
 
 route:
-  group_by: ['alertname', 'severity']
+  group_by: ["alertname", "severity"]
   group_wait: 10s
   group_interval: 10s
   repeat_interval: 1h
-  receiver: 'log-receiver'
+  receiver: "log-receiver"
 
 receivers:
-  - name: 'log-receiver'
+  - name: "log-receiver"
     webhook_configs:
-      - url: 'http://hopcroft-api:8080/health'
+      - url: "http://127.0.0.1:8000/health"
 
 inhibition_rules:
   - source_match:
-      severity: 'critical'
+      severity: "critical"
     target_match:
-      severity: 'warning'
-    equal: ['alertname', 'dev', 'instance']
+      severity: "warning"
+    equal: ["alertname", "dev", "instance"]
