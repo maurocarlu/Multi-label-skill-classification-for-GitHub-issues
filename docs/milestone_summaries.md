@@ -242,10 +242,12 @@ Jobs:
 
 ### Grafana Dashboards
 
-- **API Request Rate**: Real-time requests per second
-- **API Latency**: P50, P90, P99 percentiles
-- **Drift Detection Status**: Binary indicator (0/1)
-- **Drift P-Value**: Statistical significance metric
+- **Request Rate**: Real-time requests per second
+- **Request Latency (p50, p95)**: Response time percentiles
+- **In-Progress Requests**: Currently processing requests
+- **Error Rate (5xx)**: Failed request percentage
+- **Model Prediction Time**: Inference latency
+- **Requests by Endpoint**: Traffic distribution
 
 ### Data Drift Detection
 

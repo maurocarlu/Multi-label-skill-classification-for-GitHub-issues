@@ -53,23 +53,47 @@ for i in {1..30}; do
 done
 
 echo "$(date) - Configuring and starting Prometheus..."
-# Create a config for the space
-cat <<EOF > /tmp/prometheus.yml
-global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
+# Patch Grafana Datasource for Localhost (HF Space) and fix URL path
+# Replace prometheus:9090 with 127.0.0.1:9090/prometheus in all datasource configs
+find /app/monitoring/grafana/provisioning/datasources -name '*.yml' -exec sed -i 's/prometheus:9090/127.0.0.1:9090\/prometheus/g' {} +
 
-scrape_configs:
-  - job_name: 'hopcroft-api'
-    metrics_path: '/metrics'
-    static_configs:
-      - targets: ['127.0.0.1:8000']
-    scrape_interval: 10s
+# Copy production configs to /tmp for modification
+cp /etc/prometheus/prometheus.yml /tmp/prometheus.yml
+cp /etc/prometheus/alert_rules.yml /tmp/alert_rules.yml
+cp /etc/alertmanager/config.yml /tmp/alertmanager.yml
 
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['127.0.0.1:9090']
-EOF
+# Modify Prometheus config for local execution (replace docker-compose service names with localhost)
+# hopcroft-api:8080 -> 127.0.0.1:8000 (API runs on 8000 in Space)
+sed -i 's/hopcroft-api:8080/127.0.0.1:8000/g' /tmp/prometheus.yml
+# Alertmanager: hopcroft-api:8080 -> 127.0.0.1:8000
+sed -i 's/hopcroft-api:8080/127.0.0.1:8000/g' /tmp/alertmanager.yml
+# alertmanager:9093 -> 127.0.0.1:9093
+sed -i 's/alertmanager:9093/127.0.0.1:9093/g' /tmp/prometheus.yml
+# pushgateway:9091 -> 127.0.0.1:9091
+sed -i 's/pushgateway:9091/127.0.0.1:9091/g' /tmp/prometheus.yml
+# Fix alert_rules path to be absolute or relative to execution
+sed -i 's|"alert_rules.yml"|"/tmp/alert_rules.yml"|g' /tmp/prometheus.yml
+
+# FIX: Add path prefixes to match --web.route-prefix arguments
+# Add metrics_path for self-scraping prometheus
+sed -i 's/job_name: "prometheus"/job_name: "prometheus"\n    metrics_path: "\/prometheus\/metrics"/g' /tmp/prometheus.yml
+# Add metrics_path for pushgateway
+sed -i 's/job_name: "pushgateway"/job_name: "pushgateway"\n    metrics_path: "\/pushgateway\/metrics"/g' /tmp/prometheus.yml
+# Add path_prefix for Alertmanager
+sed -i 's/    - static_configs:/    - path_prefix: "\/alertmanager\/"\n      static_configs:/g' /tmp/prometheus.yml
+
+echo "$(date) - Starting Alertmanager..."
+alertmanager \
+    --config.file=/tmp/alertmanager.yml \
+    --storage.path=/tmp/alertmanager_data \
+    --web.route-prefix=/alertmanager/ \
+    >> /tmp/alertmanager.log 2>&1 &
+
+echo "$(date) - Starting Pushgateway..."
+pushgateway \
+    --persistence.file=/tmp/pushgateway_data \
+    --web.route-prefix=/pushgateway/ \
+    >> /tmp/pushgateway.log 2>&1 &
 
 # Determine Prometheus External URL
 # Always use relative path so it works on both huggingface.co and .hf.space domains
@@ -101,15 +125,23 @@ else
     GRAFANA_ROOT_URL="http://localhost:3000/grafana/"
 fi
 
+# Locate Grafana binary
+GRAFANA_BIN=$(which grafana-server || echo "/usr/sbin/grafana-server")
+echo "$(date) - Found Grafana binary at: $GRAFANA_BIN"
+
 echo "$(date) - Starting Grafana with Root URL: $GRAFANA_ROOT_URL"
-grafana-server --homepath=/usr/share/grafana \
+
+# Use the project's grafana.ini which we have permissions to read
+$GRAFANA_BIN --homepath=/usr/share/grafana \
     --config=/app/monitoring/grafana/grafana.ini \
-    cfg:default.paths.data=/tmp/grafana_data \
-    cfg:default.paths.logs=/tmp/grafana_logs \
-    cfg:default.paths.plugins=/usr/share/grafana/plugins \
+    cfg:paths.data=/tmp/grafana_data \
+    cfg:paths.logs=/tmp/grafana_logs \
+    cfg:paths.plugins=/usr/share/grafana/plugins \
+    cfg:paths.provisioning=/app/monitoring/grafana/provisioning \
     cfg:server.root_url="$GRAFANA_ROOT_URL" \
     cfg:server.serve_from_sub_path=true \
-    >> /tmp/grafana.log 2>&1 &
+    cfg:server.http_port=3000 \
+    > /tmp/grafana.log 2>&1 &
 
 # Wait for Grafana to start
 echo "$(date) - Waiting for Grafana (20s)..."
@@ -123,6 +155,12 @@ for i in {1..20}; do
     fi
     sleep 1
 done
+
+# If Grafana is still down, print logs
+if ! curl -s http://127.0.0.1:3000/api/health > /dev/null; then
+    echo "$(date) - ERROR: Grafana failed to start within 20 seconds. Dumping logs:"
+    cat /tmp/grafana.log
+fi
 
 
 echo "$(date) - Starting Nginx reverse proxy..."
@@ -166,5 +204,5 @@ for i in {1..30}; do
     sleep 2
 done
 
-echo "$(date) - Process started. Tailing Nginx logs for debug..."
-tail -f /tmp/nginx_startup.log /tmp/fastapi.log
+echo "$(date) - Process started. Tailing logs for debug..."
+tail -f /tmp/nginx_startup.log /tmp/fastapi.log /tmp/grafana.log /tmp/prometheus.log

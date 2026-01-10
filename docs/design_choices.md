@@ -465,11 +465,12 @@ async def monitor_requests(request, call_next):
 ### Grafana Visualization
 
 **Dashboard Panels:**
-1. API Request Rate (time series)
-2. API Latency Percentiles (heatmap)
-3. Drift Detection Status (stat panel)
-4. Drift P-Value Trend (time series)
-5. Error Rate (gauge)
+1. Request Rate (gauge)
+2. Request Latency p50/p95 (time series)
+3. In-Progress Requests (stat panel)
+4. Error Rate 5xx (stat panel)
+5. Model Prediction Time (time series)
+6. Requests by Endpoint (bar chart)
 
 **Data Sources:**
 - Prometheus: Real-time metrics
