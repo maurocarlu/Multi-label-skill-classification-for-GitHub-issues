@@ -406,11 +406,12 @@ The pre-configured dashboard includes:
 
 | Panel | Description |
 |-------|-------------|
-| API Request Rate | Real-time requests per endpoint |
-| API Latency | Response time distribution |
-| Drift Detection Status | Binary indicator (0=No Drift, 1=Drift) |
-| Drift P-Value | Statistical significance |
-| Drift Distance | KS test distance metric |
+| Request Rate | Real-time requests per second |
+| Request Latency (p50, p95) | Response time percentiles |
+| In-Progress Requests | Currently processing requests |
+| Error Rate (5xx) | Percentage of failed requests |
+| Model Prediction Time | Average model inference latency |
+| Requests by Endpoint | Traffic distribution per endpoint |
 
 ### Data Drift Detection
 
